@@ -21,7 +21,7 @@ export default function Footer() {
                target="_blank"
                rel="noreferrer"
             >
-               Valeriia&nbsp;D.
+               Valerie Di
             </a>{" "}
             it was.
          </p>
