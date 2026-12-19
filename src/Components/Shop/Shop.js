@@ -1,4 +1,3 @@
-import React from "react";
 import Products from "./Products";
 import "./Shop.css";
 import AllCategories from "./Filter/AllCategories";

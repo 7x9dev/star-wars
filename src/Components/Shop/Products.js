@@ -1,4 +1,3 @@
-import React from "react";
 import dataStore from "../../data/dataShop";
 import Product from "./Product";
 import { useSelector } from "react-redux";

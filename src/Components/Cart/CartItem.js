@@ -1,4 +1,3 @@
-import React from "react";
 import { useDispatch } from "react-redux";
 import dataShop from "../../data/dataShop";
 import { removeItemFromCart } from "../../redux/cartSlice";

@@ -1,5 +1,4 @@
-import React from "react";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 import "./Cart.css";
 import emptyCart from "./empty-cart.webp";
 import CartItem from "./CartItem";
@@ -36,8 +35,8 @@ const Cart = () => {
                      </div>
                   </div>
 
-                  {cartItems.map((cartItem, index) => (
-                     <CartItem key={index} cartItem={cartItem} />
+                  {cartItems.map((cartItem) => (
+                     <CartItem key={cartItem.id} cartItem={cartItem} />
                   ))}
 
                   <div className="cart-total-price">

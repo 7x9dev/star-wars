@@ -1,4 +1,3 @@
-import React from "react";
 import addQty from "./qty-plus.svg"
 import removeQty from "./qty-minus.svg";
 

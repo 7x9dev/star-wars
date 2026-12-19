@@ -32,15 +32,14 @@ export default function App() {
    const [navColor, setNavColor] = useState(true);
    const [showScrollButton, setShowScrollButton] = useState(false);
 
-   const changeNavColor = () => {
-      if (window.scrollY <= 0) {
-         setNavColor(true);
-      } else {
-         setNavColor(false);
-      }
-   };
-
-   window.addEventListener("scroll", changeNavColor, true);
+   useEffect(() => {
+      const onScroll = () => {
+         setNavColor(window.scrollY <= 0);
+         setShowScrollButton(window.scrollY > 150);
+      };
+      window.addEventListener("scroll", onScroll);
+      return () => window.removeEventListener("scroll", onScroll);
+   }, []);
 
    const handleScroll = () => {
       if (window.scrollY > 150) {
@@ -58,8 +57,8 @@ export default function App() {
    }, []);
 
    return (
-      <div className="App">
-         <Router>
+      <Router>
+         <div className="App">
             <nav className={navColor ? "nav" : "navbarScrolled"}>
                <div className="nav-links">
                   <NavLink to="/">Home</NavLink>
@@ -78,24 +77,26 @@ export default function App() {
                   </div>
                </NavLink>
             </nav>
+
             <Routes>
                <Route path="/" element={<Home />} />
                <Route path="/Films" element={<Films />} />
                <Route path="/About" element={<About />} />
                <Route path="/Shop" element={<Shop />} />
                <Route path="/Cart" element={<Cart />} />
-            </Routes>{" "}
-         </Router>
-         <Grogu />
-         {showScrollButton && (
-            <button onClick={scrollToTop} className="back-to-top-button">
-               <img src={backToTop} alt="up" />
-            </button>
-         )}
-         <Footer />
-         <video autoPlay muted loop playsInline>
-            <source src={bgVideo} type="video/mp4" />
-         </video>
-      </div>
+            </Routes>
+
+            <Grogu />
+            {showScrollButton && (
+               <button onClick={scrollToTop} className="back-to-top-button">
+                  <img src={backToTop} alt="up" />
+               </button>
+            )}
+            <Footer />
+            <video autoPlay muted loop playsInline>
+               <source src={bgVideo} type="video/mp4" />
+            </video>
+         </div>
+      </Router>
    );
 }
