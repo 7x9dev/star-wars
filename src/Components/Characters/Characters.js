@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import "./Characters.css";
 import CharacterModal from "../Modal/CharacterModal";
 import RotateLoader from "react-spinners/RotateLoader";
@@ -12,9 +12,9 @@ export default function Characters() {
 
    useEffect(() => {
       const getCharacters = async () => {
-         const response = await fetch(`/api/people/all.json`);
+         const response = await fetch(`https://swapi.dev/api/people/`);
          const data = await response.json();
-         setCharacters(data.slice(0, 10));
+         setCharacters(data.results);
          setLoading(false);
       };
       getCharacters();
@@ -22,9 +22,9 @@ export default function Characters() {
 
    useEffect(() => {
       const getPlanet = async () => {
-         const response = await fetch(`/api/planets/all.json`);
+         const response = await fetch(`https://swapi.dev/api/planets/`);
          const data = await response.json();
-         setPlanets(data);
+         setPlanets(data.results);
       };
       getPlanet();
    }, []);
@@ -44,7 +44,7 @@ export default function Characters() {
    };
 
    const filteredCharacters = characters.filter((character) =>
-      character.name.toLowerCase().includes(handleSearch.toLowerCase())
+      character.name.toLowerCase().includes(handleSearch.toLowerCase()),
    );
 
    const findPlanetName = (homeworldUrl) => {
